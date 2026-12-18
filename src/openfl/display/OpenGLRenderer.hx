@@ -1168,7 +1168,18 @@ class OpenGLRenderer extends DisplayObjectRenderer
 				__context3D.setBlendFactors(ONE, ONE_MINUS_SOURCE_COLOR);
 			case SUBTRACT:
 				__context3D.setBlendFactors(ONE, ONE);
-				__context3D.__setGLBlendEquation(0x800B); // GL_FUNC_REVERSE_SUBTRACT
+				__context3D.__setGLBlendEquation(__gl.FUNC_REVERSE_SUBTRACT);
+
+			#if (desktop || webassembly)
+			case DARKEN:
+				__context3D.setBlendFactors(ONE, ONE);
+				__context3D.__setGLBlendEquation(0x8007); // GL_MIN
+
+			case LIGHTEN:
+				__context3D.setBlendFactors(ONE, ONE);
+				__context3D.__setGLBlendEquation(0x8008); // GL_MAX
+			#end
+
 			default:
 				__context3D.setBlendFactors(ONE, ONE_MINUS_SOURCE_ALPHA);
 		}

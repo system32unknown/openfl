@@ -105,6 +105,9 @@ import openfl.errors.TypeError;
 				var tmparray = new ByteArray(__numIndices * 4);
 				gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new UInt8Array(tmparray, 0, __numIndices * 4), __usage);
 		}
+
+		__memoryUsage = __numIndices * 2;
+		__context.__changeMemoryUsage(__memoryUsage);
 	}
 
 	/**
@@ -115,6 +118,9 @@ import openfl.errors.TypeError;
 	{
 		var gl = __context.gl;
 		gl.deleteBuffer(__id);
+
+		__context.__changeMemoryUsage(-__memoryUsage);
+		__memoryUsage = 0;
 	}
 
 	/**
